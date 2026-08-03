@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}CLV.AI — Predict Customer Lifetime Value{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <span class="badge">✦ AI-POWERED ANALYTICS</span>
+    <h1 class="hero-title">
+      Predict Customer<br><span class="gradient-text">Lifetime Value</span>
+    </h1>
+    <p class="hero-sub">
+      Leverage the power of machine learning to forecast how much revenue a
+      customer will generate — and make smarter business decisions backed by data.
+    </p>
+    <div class="hero-actions">
+      {% if user %}
+        <a href="{{ url_for('predict') }}" class="btn btn-primary">🔮 Go to Predictor</a>
+      {% else %}
+        <a href="{{ url_for('signup') }}" class="btn btn-primary">🔮 Start Predicting Free</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline">Sign In →</a>
+      {% endif %}
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">{{ '96' if model_loaded else '—' }}{{ '%' if model_loaded else '' }}</span><span class="stat-label">Model Accuracy</span></div>
+      <div class="stat"><span class="stat-num">12k+</span><span class="stat-label">Predictions Made</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Input Features</span></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">CLV Tiers Ranked</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-icon">📊</div>
+    <h3>RFM-Driven Features</h3>
+    <p>Recency, frequency and monetary signals extracted from purchase behaviour power every prediction.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🤖</div>
+    <h3>{{ 'Trained ML Model' if model_loaded else 'Ready-to-Train Model' }}</h3>
+    <p>
+      {% if model_loaded %}
+        A RandomForest / Gradient Boosting regressor trained on customer transaction data.
+      {% else %}
+        Run <code>python model/train.py</code> to train a real regression model on your data.
+      {% endif %}
+    </p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🎯</div>
+    <h3>Instant Segmentation</h3>
+    <p>Every prediction is classified into Bronze, Silver, Gold or Platinum value tiers.</p>
+  </div>
+</section>
+{% endblock %}

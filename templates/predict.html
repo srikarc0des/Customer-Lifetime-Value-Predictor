@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Predict CLV — CLV.AI{% endblock %}
+{% block content %}
+<section class="predict-wrap">
+  <div class="predict-header">
+    <h1>Customer Lifetime Value <span class="gradient-text">Predictor</span></h1>
+    <p>Fill in the customer details below to get an instant CLV prediction.</p>
+    <span class="model-pill">{{ '🤖 Live ML Model' if model_loaded else '🧮 Formula Estimator (train a model for real ML predictions)' }}</span>
+    <div class="user-chip">👤 {{ user.name }} · <a href="{{ url_for('logout') }}">Logout</a></div>
+  </div>
+
+  <div class="predict-grid">
+    <form id="predict-form" class="predict-card">
+      <div class="form-section">
+        <h4>👤 DEMOGRAPHICS</h4>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Gender</label>
+            <select name="gender" required>
+              <option value="" disabled selected>Select gender</option>
+              <option>Female</option>
+              <option>Male</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Age</label>
+            <input type="number" name="age" min="16" max="100" placeholder="e.g. 32" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>City</label>
+          <select name="city" required>
+            <option value="" disabled selected>Select city</option>
+            {% for c in ["New York","Los Angeles","Chicago","Houston","Miami","Seattle","Boston","Austin","Denver","San Francisco"] %}
+            <option>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h4>🎖 MEMBERSHIP</h4>
+        <div class="form-field">
+          <label>Membership type</label>
+          <select name="membership" required>
+            <option value="" disabled selected>Select membership</option>
+            <option>Bronze</option>
+            <option>Silver</option>
+            <option>Gold</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h4>🛍 PURCHASE BEHAVIOR</h4>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Items purchased</label>
+            <input type="number" name="items" min="0" placeholder="e.g. 12" required>
+          </div>
+          <div class="form-field">
+            <label>Days since last purchase</label>
+            <input type="number" name="days" min="0" placeholder="e.g. 30" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Average rating: <span id="rating-out">3.0</span></label>
+          <input type="range" name="rating" min="1" max="5" step="0.1" value="3.0"
+                 oninput="document.getElementById('rating-out').textContent = this.value">
+        </div>
+
+        <div class="form-field">
+          <label>Discount applied?</label>
+          <div class="toggle-row">
+            <button type="button" class="toggle-btn active" data-value="0">✗ No Discount</button>
+            <button type="button" class="toggle-btn" data-value="1">✓ Discount Used</button>
+          </div>
+          <input type="hidden" name="discount" value="0">
+        </div>
+      </div>
+
+      <div id="form-error" class="form-error"></div>
+      <button type="submit" class="btn btn-primary btn-block">⚡ Predict CLV Now</button>
+    </form>
+
+    <aside class="result-card" id="result-card">
+      <div id="result-empty" class="result-empty">
+        <div class="result-empty-icon">🎯</div>
+        <p>Your CLV result appears here</p>
+        <span>Fill in the form and hit Predict CLV to see the AI-powered prediction.</span>
+      </div>
+
+      <div id="result-filled" class="result-filled" style="display:none">
+        <span class="result-label">PREDICTED CLV</span>
+        <div class="result-value">$<span id="clv-value">0</span></div>
+        <span class="tier-badge" id="tier-badge">Bronze</span>
+
+        <div class="result-scale">
+          <div class="scale-track"><div class="scale-fill" id="scale-fill"></div></div>
+          <div class="scale-labels"><span>$0</span><span>$2500+</span></div>
+        </div>
+
+        <div class="result-stats">
+          <div class="rstat"><span id="stat-tier">—</span><label>TIER</label></div>
+          <div class="rstat"><span id="stat-items">—</span><label>ITEMS</label></div>
+          <div class="rstat"><span id="stat-rating">—</span><label>AVG RATING</label></div>
+          <div class="rstat"><span id="stat-days">—</span><label>DAYS ACTIVE</label></div>
+        </div>
+
+        <p class="result-msg" id="result-msg"></p>
+
+        <div class="recent-block">
+          <span class="result-label">RECENT PREDICTIONS</span>
+          <ul id="recent-list"></ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+<script>initPredictForm('{{ url_for("predict") }}', {{ recent | tojson }});</script>
+{% endblock %}

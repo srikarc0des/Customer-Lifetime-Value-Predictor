@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Sign In — CLV.AI{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-icon">🔐</div>
+    <h2>Welcome back</h2>
+    <p class="auth-sub">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+
+    <form id="login-form">
+      <label>Email address</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Your password" required>
+
+      <div id="form-error" class="form-error"></div>
+      <button type="submit" class="btn btn-primary btn-block">Sign In →</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+<script>initAuthForm('login-form', '{{ url_for("login") }}');</script>
+{% endblock %}

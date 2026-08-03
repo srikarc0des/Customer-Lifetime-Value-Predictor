@@ -1,0 +1,20 @@
+{
+  "best_model": "GradientBoosting",
+  "results": {
+    "LinearRegression": {
+      "r2": 0.8815,
+      "mae": 531.82,
+      "rmse": 780.13
+    },
+    "GradientBoosting": {
+      "r2": 0.9951,
+      "mae": 122.92,
+      "rmse": 158.47
+    },
+    "RandomForest": {
+      "r2": 0.9939,
+      "mae": 138.35,
+      "rmse": 176.47
+    }
+  }
+}
